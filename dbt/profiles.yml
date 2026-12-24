@@ -1,0 +1,10 @@
+de_practice_lab:
+  target: dev
+  outputs:
+    dev:
+      type: bigquery
+      method: oauth
+      project: de-practice-lab-518623
+      dataset: dbt_dev
+      location: EU
+      threads: 4
