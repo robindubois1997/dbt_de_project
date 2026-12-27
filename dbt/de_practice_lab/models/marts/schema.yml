@@ -1,0 +1,12 @@
+version: 2
+
+models:
+  - name: fct_events
+    columns:
+      - name: event_id
+        tests:
+          - not_null
+          - unique
+      - name: dbt_loaded_at
+        tests:
+          - not_null
