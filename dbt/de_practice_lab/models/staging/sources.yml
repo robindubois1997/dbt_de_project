@@ -1,0 +1,13 @@
+version: 2
+
+sources:
+  - name: dbt_dev_source
+    database: de-practice-lab-518623
+    schema: dbt_dev
+    tables:
+      - name: my_second_dbt_model
+        columns:
+          - name: id
+            tests:
+              - not_null
+              - unique
