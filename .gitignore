@@ -5,3 +5,5 @@ dbt_packages/
 logs/
 *.json
 .env
+
+dbt/profiles.yml

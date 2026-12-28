@@ -1,13 +1,9 @@
 version: 2
 
 sources:
-  - name: dbt_dev_source
-    database: de-practice-lab-518623
-    schema: dbt_dev
+  - name: london_bicycles
+    database: bigquery-public-data
+    schema: london_bicycles
     tables:
-      - name: my_second_dbt_model
-        columns:
-          - name: id
-            tests:
-              - not_null
-              - unique
+      - name: cycle_hire
+      - name: cycle_stations

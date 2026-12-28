@@ -1,12 +1,19 @@
 version: 2
 
 models:
-  - name: fct_events
+  - name: fct_cycle_trips
+    description: "Fact table of London cycle hires (including open/unfinished trips where end_date and duration_seconds may be NULL) enriched with start and end station names."
     columns:
-      - name: event_id
+      - name: rental_id
+        description: "Primary key for each trip."
         tests:
           - not_null
           - unique
-      - name: dbt_loaded_at
+      - name: start_date
+        description: "Trip start timestamp (partition key in prod)."
         tests:
           - not_null
+      - name: end_date
+        description: "Trip end timestamp; NULL for open or unfinished hires."
+      - name: duration_seconds
+        description: "Trip duration in seconds; NULL when end_date is NULL."
