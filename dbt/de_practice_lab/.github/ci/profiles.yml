@@ -1,0 +1,19 @@
+﻿de_practice_lab:
+  target: ci
+  outputs:
+    ci:
+      type: bigquery
+      method: oauth
+      project: de-practice-lab-518623
+      dataset: dbt_ci
+      location: EU
+      threads: 4
+      priority: interactive
+    prod:
+      type: bigquery
+      method: oauth
+      project: de-practice-lab-518623
+      dataset: dbt_prod
+      location: EU
+      threads: 4
+      priority: interactive

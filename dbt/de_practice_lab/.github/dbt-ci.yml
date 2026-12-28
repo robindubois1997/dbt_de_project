@@ -1,0 +1,43 @@
+name: dbt CI
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  parse-and-compile:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dbt and SQLFluff
+        run: |
+          python -m pip install --upgrade pip
+          pip install dbt-core==1.11.17 dbt-bigquery==1.11.3 sqlfluff sqlfluff-templater-dbt
+
+      - name: Parse project and check deprecations
+        env:
+          DBT_PROFILES_DIR: ${{ github.workspace }}/.github/ci
+        run: dbt parse --show-all-deprecations --no-partial-parse
+
+      - name: Compile fct_cycle_trips for prod (verify partition DDL)
+        env:
+          DBT_PROFILES_DIR: ${{ github.workspace }}/.github/ci
+        run: |
+          dbt compile --target prod --select fct_cycle_trips
+          grep -qi "partition by" target/compiled/de_practice_lab/models/marts/fct_cycle_trips.sql
+
+      - name: Lint SQL models and tests
+        env:
+          DBT_PROFILES_DIR: ${{ github.workspace }}/.github/ci
+        run: sqlfluff lint models tests --dialect bigquery
