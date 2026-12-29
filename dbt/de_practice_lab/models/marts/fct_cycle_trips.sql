@@ -1,7 +1,13 @@
-{{ config(
+{{
+  config(
     materialized='table',
-    partition_by={'field': 'start_date', 'data_type': 'timestamp', 'granularity': 'day'} if target.name == 'prod' else none
-) }}
+    partition_by={
+      'field': 'start_date',
+      'data_type': 'timestamp',
+      'granularity': 'day'
+    }
+  )
+}}
 
 with trips as (
     select * from {{ ref('stg_london_bicycles__cycle_hire') }}

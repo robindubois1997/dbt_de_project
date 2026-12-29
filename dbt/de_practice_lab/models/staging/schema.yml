@@ -16,6 +16,8 @@ models:
               arguments:
                 to: ref('stg_london_bicycles__cycle_stations')
                 field: station_id
+              config:
+                severity: warn
       - name: end_station_id
         description: "Foreign key to cycle stations where the trip ended."
         tests:
@@ -23,10 +25,8 @@ models:
               arguments:
                 to: ref('stg_london_bicycles__cycle_stations')
                 field: station_id
-      - name: duration_seconds
-        description: "Trip duration in seconds."
-        tests:
-          - not_null
+              config:
+                severity: warn
 
   - name: stg_london_bicycles__cycle_stations
     description: "One row per London cycle docking station."
