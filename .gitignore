@@ -7,3 +7,4 @@ logs/
 .env
 
 dbt/profiles.yml
+**/.user.yml
