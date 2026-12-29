@@ -35,7 +35,7 @@ jobs:
         env:
           DBT_PROFILES_DIR: ${{ github.workspace }}/dbt
         run: |
-          dbt compile --target prod --select fct_cycle_trips
+          dbt compile --select fct_cycle_trips
           python -c "import json; m=json.load(open('target/manifest.json')); cfg=m['nodes']['model.de_practice_lab.fct_cycle_trips']['config']; assert cfg.get('partition_by'), f'Missing partition_by: {cfg}'"
 
       - name: Lint SQL models and tests
