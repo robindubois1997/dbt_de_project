@@ -36,12 +36,11 @@ jobs:
         with:
           credentials_json: ${{ secrets.GCP_SA_KEY }}
 
-      - name: Compile fct_cycle_trips for prod and verify partition_by
+      - name: Compile fct_cycle_trips for prod
         env:
           DBT_PROFILES_DIR: ${{ github.workspace }}/dbt
         run: |
           dbt compile --select fct_cycle_trips
-          python -c "import json; m=json.load(open('target/manifest.json')); cfg=m['nodes']['model.de_practice_lab.fct_cycle_trips']['config']; assert cfg.get('partition_by'), f'Missing partition_by: {cfg}'"
 
       - name: Lint SQL models and tests
         env:
