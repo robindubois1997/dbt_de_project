@@ -12,7 +12,7 @@
 with trips as (
     select * from {{ ref('stg_london_bicycles__cycle_hire') }}
     {% if target.name == 'dev' %}
-    limit 10000
+        limit 10000
     {% endif %}
 ),
 
