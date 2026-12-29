@@ -11,6 +11,7 @@
 
 with trips as (
     select * from {{ ref('stg_london_bicycles__cycle_hire') }}
+    order by start_date
     {% if target.name == 'dev' %}
         limit 10000
     {% endif %}
