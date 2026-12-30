@@ -1,0 +1,22 @@
+version: 2
+
+models:
+  - name: mart_fx_daily_analysis
+    description: "Daily ECB currency reference rates, returns, and rolling volatility."
+    columns:
+      - name: rate_date
+        tests:
+          - not_null
+      - name: currency
+        tests:
+          - not_null
+      - name: eur_per_unit
+        tests:
+          - not_null
+  - name: mart_fx_currency_summary
+    description: "Period-level rate range, latest rate, return, and volatility by currency."
+    columns:
+      - name: currency
+        tests:
+          - not_null
+          - unique

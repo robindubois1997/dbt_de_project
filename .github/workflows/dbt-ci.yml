@@ -11,7 +11,7 @@ jobs:
     defaults:
       run:
         shell: bash
-        working-directory: dbt/de_practice_lab
+        working-directory: dbt/eu_financial_data_platform
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -36,11 +36,14 @@ jobs:
         with:
           credentials_json: ${{ secrets.GCP_SA_KEY }}
 
-      - name: Compile fct_cycle_trips for prod
+      - name: Compile FX data models
         env:
           DBT_PROFILES_DIR: ${{ github.workspace }}/dbt
         run: |
-          dbt compile --select fct_cycle_trips
+          dbt compile --select mart_fx_daily_analysis mart_fx_currency_summary
+
+      - name: Check Python dashboard and ECB script syntax
+        run: python -m py_compile ../../dashboard/app.py ../../scripts/fetch_ecb_fx.py
 
       - name: Lint SQL models and tests
         env:

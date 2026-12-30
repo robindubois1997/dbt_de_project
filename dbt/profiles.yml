@@ -1,10 +1,10 @@
-de_practice_lab:
+eu_financial_data_platform:
   target: dev
   outputs:
     dev:
       type: bigquery
       method: oauth
       project: de-practice-lab-518623
-      dataset: dbt_dev
+      dataset: eu_financial_data_platform_dev
       location: EU
       threads: 4

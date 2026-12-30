@@ -1,0 +1,15 @@
+version: 2
+
+models:
+  - name: stg_finance__ecb_exchange_rates
+    description: "ECB daily reference rates expressed as EUR per one unit of foreign currency."
+    columns:
+      - name: rate_date
+        tests:
+          - not_null
+      - name: currency
+        tests:
+          - not_null
+      - name: eur_per_unit
+        tests:
+          - not_null

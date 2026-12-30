@@ -2,11 +2,11 @@
 # Name your project! Project names should contain only lowercase characters
 # and underscores. A good package name should reflect your organization's
 # name or the intended use of these models
-name: 'de_practice_lab'
+name: 'eu_financial_data_platform'
 version: '1.0.0'
 
 # This setting configures which "profile" dbt uses for this project.
-profile: 'de_practice_lab'
+profile: 'eu_financial_data_platform'
 
 # These configurations specify where dbt should look for different types of files.
 # The `model-paths` config, for example, states that models in this project can be
@@ -30,11 +30,22 @@ clean-targets:         # directories to be removed by `dbt clean`
 # directory as views. These settings can be overridden in the individual model
 # files using the `{{ config(...) }}` macro.
 models:
-  de_practice_lab:
-    # Config indicated by + and applies to all files under models/example/
+  eu_financial_data_platform:
     staging:
+      +schema: staging
       +materialized: view
     intermediate:
+      +schema: intermediate
       +materialized: view
     marts:
+      +schema: marts
       +materialized: table
+
+seeds:
+  eu_financial_data_platform:
+    +quote_columns: false
+    ecb_exchange_rates:
+      +column_types:
+        rate_date: DATE
+        currency: STRING
+        eur_per_unit: NUMERIC

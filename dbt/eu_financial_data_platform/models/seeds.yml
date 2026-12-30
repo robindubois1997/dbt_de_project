@@ -1,0 +1,5 @@
+version: 2
+
+seeds:
+  - name: ecb_exchange_rates
+    description: "ECB reference exchange rates for GBP, USD, and CHF, converted to EUR per unit."
