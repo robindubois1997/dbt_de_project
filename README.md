@@ -1,6 +1,6 @@
-# EuroScope: EU FX Analytics Platform
+# EuroScope: EU Financial Analytics Platform
 
-An analytics-engineering portfolio project using dbt Core, BigQuery, public ECB reference exchange rates, and Streamlit. Its analytics are based on published exchange-rate observations.
+An analytics-engineering portfolio project using dbt Core, BigQuery, public ECB data, and Streamlit. It brings together exchange rates, bank lending rates, and bank balance-sheet loan stocks.
 
 ## Run it in Windows PowerShell
 
@@ -43,7 +43,7 @@ gcloud auth application-default login
 
 Your account also needs permission to use BigQuery in that project. If you only want to open the dashboard’s local ECB CSV mode, you can skip GCP authentication and the dbt build steps.
 
-### 3. Optionally refresh the ECB rates
+### 3. Optionally refresh the ECB data
 
 The repository already has a recent ECB CSV snapshot. To download a fresh year of rates first, run this from the repository root:
 
@@ -53,6 +53,20 @@ python scripts\fetch_ecb_fx.py
 
 This needs internet access and replaces `dbt\eu_financial_data_platform\seeds\ecb_exchange_rates.csv` with public ECB data.
 
+Refresh the ECB lending-rate (MIR) and balance-sheet (BSI) snapshots with:
+
+```powershell
+python scripts\fetch_ecb_banking.py
+```
+
+By default this downloads monthly observations from January 2015 for ten selected euro-area countries. To start later, pass a month such as `2020-01`:
+
+```powershell
+python scripts\fetch_ecb_banking.py --start-period 2020-01
+```
+
+Both scripts use the ECB Data Portal's public API and replace their corresponding CSV snapshots in `dbt\eu_financial_data_platform\seeds`.
+
 ### 4. Check the connection and build the dbt project
 
 ```powershell
@@ -61,7 +75,7 @@ dbt debug
 dbt build
 ```
 
-`dbt debug` checks the profile and BigQuery connection. `dbt build` loads the ECB CSV seed, builds the staging/intermediate/mart models, and runs the dbt tests. It creates or updates BigQuery tables, so it requires working credentials and permissions.
+`dbt debug` checks the profile and BigQuery connection. `dbt build` loads all three ECB CSV seeds, builds staging/intermediate/mart models, and runs the dbt tests. It creates or updates BigQuery tables, so it requires working credentials and permissions.
 
 ### 5. Start the dashboard
 
@@ -76,8 +90,8 @@ Streamlit prints a local URL (usually `http://localhost:8501`) and may open it i
 
 In the sidebar, choose:
 
-- **ECB rates (local CSV)** to use the checked-in public ECB data. This works without GCP credentials or a dbt build.
-- **BigQuery marts** to read the dbt-built `mart_fx_daily_analysis` table. Enter the same Google Cloud project ID used in `dbt\profiles.yml`; the default dataset is `eu_financial_data_platform_dev_marts`.
+- **ECB CSV files** to use checked-in public ECB data. This works without GCP credentials or a dbt build.
+- **BigQuery marts** to read the dbt-built FX, lending-rate, and bank-credit tables. Enter the same Google Cloud project ID used in `dbt\profiles.yml`; the default dataset is `eu_financial_data_platform_dev_marts`.
 
 ## What the dashboard shows
 
@@ -85,13 +99,16 @@ In the sidebar, choose:
 - Daily percentage moves
 - A seven-observation rolling average
 - Rolling 30-observation volatility
-- Date and currency filters
+- ECB MFI loan rates for households and corporations, including their rate spread
+- ECB MFI loan stocks to euro-area non-MFIs, normalized to EUR and compared year over year
+- Country and date filters for the financial views
 
-The ECB series is quoted as foreign-currency units per EUR, so the refresh script inverts each rate to show EUR per one unit of currency. These are reference-rate analyses, not trading advice.
+The ECB FX series is quoted as foreign-currency units per EUR, so the refresh script inverts each rate to show EUR per one unit of currency. The BSI figures are loans by MFIs in each reporting country to non-MFIs across the euro area, not domestic-only lending. These are public statistical series, not individual-bank records.
 
 ## Project files
 
 - `dbt\eu_financial_data_platform\`: dbt project, seed data, models, and tests
 - `dashboard\app.py`: Streamlit dashboard
 - `scripts\fetch_ecb_fx.py`: refreshes the ECB CSV from the public ECB Data Portal
+- `scripts\fetch_ecb_banking.py`: refreshes selected ECB MIR and BSI data
 - `dbt\profiles.yml`: local BigQuery connection settings

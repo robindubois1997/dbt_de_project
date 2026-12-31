@@ -1,6 +1,6 @@
-# EU FX Analytics Platform
+# EU Financial Analytics Platform
 
-This dbt project models public ECB daily exchange rates into currency-level returns and rolling-volatility marts.
+This dbt project models public ECB exchange rates, MFI lending rates (MIR), and bank balance-sheet loan stocks (BSI).
 
 ## Build from the repository root
 
@@ -20,6 +20,6 @@ This dbt project models public ECB daily exchange rates into currency-level retu
    dbt build
    ```
 
-`dbt build` loads the `ecb_exchange_rates` seed, builds the models, and runs the tests. The dbt profile is `eu_financial_data_platform` in `dbt\profiles.yml`.
+`dbt build` loads three ECB seeds, builds the staging/intermediate/mart models, and runs the tests. Refresh the banking snapshots from the repository root with `python scripts\fetch_ecb_banking.py`; refresh FX with `python scripts\fetch_ecb_fx.py`.
 
-The Streamlit app can read the checked-in ECB CSV directly or query the BigQuery `mart_fx_daily_analysis` table. For complete setup steps, see the repository [README](../../README.md).
+The MIR models compare monthly rates on outstanding loans to households and corporations. The BSI model normalizes loan stocks using the ECB unit multiplier and calculates year-over-year change. BSI counterparties are euro-area non-MFIs across the area, not domestic-only borrowers. The Streamlit app can read the checked-in ECB CSV files directly or query the BigQuery marts. For complete setup steps, see the repository [README](../../README.md).

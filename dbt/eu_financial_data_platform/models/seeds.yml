@@ -3,3 +3,7 @@ version: 2
 seeds:
   - name: ecb_exchange_rates
     description: "ECB reference exchange rates for GBP, USD, and CHF, converted to EUR per unit."
+  - name: ecb_mir_interest_rates
+    description: "ECB monthly lending rates for outstanding loans to households and corporations in ten selected euro-area countries."
+  - name: ecb_bsi_loans
+    description: "ECB monthly stocks of loans by MFIs to euro-area non-MFIs, reported by ten selected euro-area countries."

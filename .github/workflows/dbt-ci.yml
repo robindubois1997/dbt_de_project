@@ -36,14 +36,14 @@ jobs:
         with:
           credentials_json: ${{ secrets.GCP_SA_KEY }}
 
-      - name: Compile FX data models
+      - name: Compile ECB data models
         env:
           DBT_PROFILES_DIR: ${{ github.workspace }}/dbt
         run: |
-          dbt compile --select mart_fx_daily_analysis mart_fx_currency_summary
+          dbt compile --select mart_fx_daily_analysis mart_fx_currency_summary mart_eu_lending_rates mart_eu_bank_credit
 
-      - name: Check Python dashboard and ECB script syntax
-        run: python -m py_compile ../../dashboard/app.py ../../scripts/fetch_ecb_fx.py
+      - name: Check Python dashboard and ECB scripts syntax
+        run: python -m py_compile ../../dashboard/app.py ../../scripts/fetch_ecb_fx.py ../../scripts/fetch_ecb_banking.py
 
       - name: Lint SQL models and tests
         env:

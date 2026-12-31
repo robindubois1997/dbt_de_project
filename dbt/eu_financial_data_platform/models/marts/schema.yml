@@ -20,3 +20,21 @@ models:
         tests:
           - not_null
           - unique
+  - name: mart_eu_lending_rates
+    description: "Monthly ECB MFI loan rates for households and corporations, including their rate spread."
+    columns:
+      - name: observation_month
+        tests:
+          - not_null
+      - name: country_code
+        tests:
+          - not_null
+  - name: mart_eu_bank_credit
+    description: "Monthly ECB MFI loan stocks to euro-area non-MFIs and their year-over-year change."
+    columns:
+      - name: observation_month
+        tests:
+          - not_null
+      - name: country_code
+        tests:
+          - not_null

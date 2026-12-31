@@ -13,3 +13,36 @@ models:
       - name: eur_per_unit
         tests:
           - not_null
+  - name: stg_finance__ecb_mir_interest_rates
+    description: "ECB MFI lending rates on outstanding loans to households and corporations."
+    columns:
+      - name: observation_month
+        tests:
+          - not_null
+      - name: country_code
+        tests:
+          - not_null
+      - name: borrower_sector
+        tests:
+          - not_null
+      - name: interest_rate_pct
+        tests:
+          - not_null
+      - name: series_key
+        tests:
+          - not_null
+  - name: stg_finance__ecb_bsi_loans
+    description: "ECB MFI loan stocks to euro-area non-MFIs, by reporting country."
+    columns:
+      - name: observation_month
+        tests:
+          - not_null
+      - name: country_code
+        tests:
+          - not_null
+      - name: loan_stock
+        tests:
+          - not_null
+      - name: unit_multiplier
+        tests:
+          - not_null

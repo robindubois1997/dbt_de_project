@@ -49,3 +49,22 @@ seeds:
         rate_date: DATE
         currency: STRING
         eur_per_unit: NUMERIC
+    ecb_mir_interest_rates:
+      +column_types:
+        observation_month: DATE
+        country_code: STRING
+        borrower_sector: STRING
+        interest_rate_pct: NUMERIC
+        observation_status: STRING
+        series_key: STRING
+        series_title: STRING
+    ecb_bsi_loans:
+      +column_types:
+        observation_month: DATE
+        country_code: STRING
+        loan_stock: NUMERIC
+        unit: STRING
+        unit_multiplier: INT64
+        observation_status: STRING
+        series_key: STRING
+        series_title: STRING
